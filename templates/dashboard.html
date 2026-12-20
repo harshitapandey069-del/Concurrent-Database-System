@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concurrent Database System Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Concurrent Database Management System</h1>
+        <a href="/" class="home-link">Home</a>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h2>System Dashboard</h2>
+            <p>Monitor database transactions and process management.</p>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Processes</h3>
+                <p id="total-processes">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Running Processes</h3>
+                <p id="running-processes">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Completed Processes</h3>
+                <p id="completed-processes">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Failed Processes</h3>
+                <p id="failed-processes">0</p>
+            </div>
+
+        </section>
+
+        <!-- Process Management -->
+        <section class="panel">
+            <h2>Process Management</h2>
+
+            <div class="filter-container">
+                <label for="status-filter">Filter by Status:</label>
+
+                <select id="status-filter">
+                    <option value="ALL">All Processes</option>
+                    <option value="READY">READY</option>
+                    <option value="RUNNING">RUNNING</option>
+                    <option value="WAITING">WAITING</option>
+                    <option value="COMPLETED">COMPLETED</option>
+                    <option value="FAILED">FAILED</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Transaction ID</th>
+                            <th>Status</th>
+                            <th>Arrival Time</th>
+                            <th>Start Time</th>
+                            <th>Completion Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="process-table">
+                        <tr>
+                            <td colspan="6">Loading processes...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Process Execution Time -->
+        <section class="panel">
+            <h2>Process Execution Time Monitoring</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Process ID</th>
+                            <th>Start Time</th>
+                            <th>Completion Time</th>
+                            <th>Execution Time (Seconds)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="timing-table">
+                        <tr>
+                            <td colspan="4">Loading execution times...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Scheduling Algorithms -->
+        <section class="panel">
+            <h2>Scheduling Algorithms</h2>
+
+            <div class="module-grid">
+
+                <div class="module-card">
+                    <h3>FCFS Scheduling</h3>
+                    <p>First Come First Serve scheduling.</p>
+                </div>
+
+                <div class="module-card">
+                    <h3>Round Robin</h3>
+                    <p>Time quantum based scheduling.</p>
+                </div>
+
+                <div class="module-card">
+                    <h3>Priority Scheduling</h3>
+                    <p>Priority-based process ordering.</p>
+                </div>
+
+                <div class="module-card">
+                    <h3>SJF Scheduling</h3>
+                    <p>Shortest Job First scheduling.</p>
+                </div>
+
+                <div class="module-card">
+                    <h3>SRTF Scheduling</h3>
+                    <p>Shortest Remaining Time First.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- System Modules -->
+        <section class="panel">
+            <h2>System Modules</h2>
+
+            <div class="module-grid">
+
+                <div class="module-card">
+                    <h3>Transaction Management</h3>
+                    <p>Deposit, withdrawal and fund transfer.</p>
+                </div>
+
+                <div class="module-card">
+                    <h3>Deadlock Detection</h3>
+                    <p>Resource allocation deadlock detection.</p>
+                </div>
+
+                <div class="module-card">
+                    <h3>Thread Synchronization</h3>
+                    <p>Thread-safe shared resource management.</p>
+                </div>
+
+                <div class="module-card">
+                    <h3>Concurrent Execution</h3>
+                    <p>Multiple process execution.</p>
+                </div>
+
+                <div class="module-card">
+                    <h3>Process Monitoring</h3>
+                    <p>Process status and execution monitoring.</p>
+                </div>
+
+                <div class="module-card">
+                    <h3>Execution Logs</h3>
+                    <p>Process execution activity records.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Execution Logs -->
+        <section class="panel">
+            <h2>Execution Logs</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Log ID</th>
+                            <th>Process ID</th>
+                            <th>Message</th>
+                            <th>Log Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="logs-table">
+                        <tr>
+                            <td colspan="4">Loading execution logs...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Transaction History -->
+        <section class="panel">
+            <h2>Transaction History</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Account ID</th>
+                            <th>Target Account ID</th>
+                            <th>Amount</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactions-table">
+                        <tr>
+                            <td colspan="7">Loading transactions...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Concurrent Database System with Process Management</p>
+        <p>Database Management System + Operating System Concepts</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
